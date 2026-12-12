@@ -1,0 +1,8 @@
+*.exe
+*.syso
+*.zip
+*.csv
+report.json
+AtlasPaths.txt
+build/bin/
+ui/wailsjs/
