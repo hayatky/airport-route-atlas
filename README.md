@@ -10,6 +10,10 @@ Choose your next **Microsoft Flight Simulator 2024** flight from the airport sce
 
 The screenshots use a fictional package library and illustrative runway data. The app reads your own files when you start it.
 
+## New in 1.1
+
+The desktop interface now uses Vue 3, TypeScript and shadcn-vue. Switch language without reloading the map, press **Ctrl+K** to search your library, or inspect the scan report without losing your current route. The Go scanner and parked packages remain compatible with 1.0. Check your language, theme and runway preferences after upgrading to Wails 3 as the WebView profile may change. To upgrade, close the old app and extract the new Windows ZIP. No Node.js installation is needed to run the executable.
+
 ## Start in three steps
 
 1. Extract the Windows ZIP and run **AirportRouteAtlas.exe**. You need Windows x64, the Microsoft Edge WebView2 Runtime and a local installation of MSFS 2024. The build is unsigned.
@@ -46,7 +50,7 @@ One runway must meet **both** limits, rounded to the nearest metre. Size filters
 | Medium · A320 / B737 | 2,000 m | 30 m |
 | Large · wide-body jets | 2,600 m | 40 m |
 
-Select **Edit filters** to change the limits. The scanner reads supported BGL airport records near the airport position. If no matching runways are found, it can fill gaps from locally installed Fenix or PMDG navigation databases. Choose **Scenery BGL only** to disable those results. The scan report lists airports with missing dimensions.
+Select **Edit filters** to change the limits. The scanner reads supported BGL airport records near the airport position. If no matching runways are found, it can fill gaps from locally installed Fenix or PMDG navigation databases. Choose **BGL only** to disable those results. The scan report lists airports with missing dimensions.
 
 | Edit the limits | Inspect scan coverage |
 | --- | --- |
@@ -89,17 +93,20 @@ Use **My Library** in MSFS for official and Marketplace packages, then click **R
 
 ## Build on Windows
 
-Use Go 1.27.4 or newer and PowerShell on Windows x64. The frontend and data files are in the source tree. The first build downloads Go dependencies.
+Use Go 1.27.4, Node.js 24 with npm, and PowerShell on Windows x64. Install dependencies and compile the frontend before running Go tests because Wails embeds frontend/dist.
 
 ~~~powershell
-go test ./...
 .\build.ps1
+go test ./...
 ~~~
 
-The build script creates the Windows icon resource from docs/icon.png, then compiles the Wails v2 desktop executable. The vector artwork is in ui/icon.svg.
+The script runs npm ci, the route and filter tests, vue-tsc and Vite. It generates the Windows icon resource from docs/icon.png and builds AirportRouteAtlas.exe with Wails v3.1.0. The vector artwork is in frontend/public/icon.svg.
+
+The Vue components use Pinia for shared filters and route state, Vue I18n for English and Japanese, and Tailwind CSS with [shadcn-vue](https://www.shadcn-vue.com/) and Lucide for controls. Leaflet draws the bundled map. To run the UI tests alone, use npm test in frontend after npm ci. The live scanner requires the desktop host.
 
 ## Credits and licensing
 
 Original code and icon © 2026 hayatky, released under the [MIT License](LICENSE). Third-party terms remain in effect. See [third-party notices](THIRD_PARTY.txt) and the [Leaflet license](ui/Leaflet-LICENSE.txt).
 
 Airport coordinates come from [OurAirports](https://ourairports.com/data/), with supplemental locations listed in [data notes](DATA.md). Country outlines come from [Natural Earth](https://www.naturalearthdata.com/). The map uses [Leaflet](https://leafletjs.com/) and the desktop shell uses [Wails](https://wails.io/). This project is independent of Microsoft, Asobo and add-on publishers.
+

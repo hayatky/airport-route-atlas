@@ -1,0 +1,345 @@
+@import "tailwindcss" source("./");
+@custom-variant dark (&:where(.dark,.dark *));
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--brand-text);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--sub);
+  --color-secondary: var(--soft);
+  --color-secondary-foreground: var(--fg);
+  --color-input: var(--edge);
+  --color-border: var(--edge);
+  --color-accent: var(--soft);
+  --color-accent-foreground: var(--fg);
+  --color-ring: var(--brand);
+  --color-destructive: #dc454f;
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Yu Gothic UI", sans-serif;
+}
+:root {
+  --bg: #fff;
+  --fg: #122c43;
+  --brand: #007661;
+  --brand-text: #fff;
+  --edge: #d6e1e9;
+  --muted: #f2f6f9;
+  --sub: #51667c;
+  --soft: #e5f4ef;
+  --ocean: #d6eaf5;
+  --pin0: #00836a;
+  --pin1: #d46a13;
+  --pin2: #3064cc;
+  --pin6: #984db2;
+  --pin7: #788596;
+  --pin3: var(--pin2);
+  --pin4: var(--pin2);
+  --pin5: var(--pin2);
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #101d2a;
+  --fg: #edf5ff;
+  --brand: #60e6c3;
+  --brand-text: #002f2b;
+  --edge: #2e4358;
+  --sub: #a1b6cb;
+  --muted: #192b3e;
+  --soft: #193b40;
+  --ocean: #0a1725;
+  --pin0: #53dfc0;
+  --pin1: #ffb763;
+  --pin2: #7dacff;
+  --pin6: #d4a6fa;
+  --pin7: #919dad;
+}
+@layer base {
+  * {
+    border-color: var(--edge);
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+    font-size: 14px;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  select,
+  input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    color: var(--fg);
+    font-size: 13px;
+    width: 100%;
+    height: 36px;
+    min-width: 0;
+    padding: 0 10px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+  small {
+    display: block;
+    font-size: 12px;
+    color: var(--sub);
+  }
+  input {
+    accent-color: var(--brand);
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 18px;
+  }
+}
+header {
+  height: 70px;
+}
+.metric {
+  font-size: 13px;
+  color: var(--sub);
+  margin-right: 4px;
+}
+.metric b {
+  color: var(--fg);
+  font-size: 15px;
+}
+.picker {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.picker svg {
+  width: 16px;
+  position: absolute;
+  pointer-events: none;
+  left: 10px;
+  color: var(--sub);
+}
+.picker select {
+  padding-left: 32px;
+}
+main {
+  height: calc(100dvh - 70px);
+  grid-template-columns: clamp(370px, 29vw, 430px) 1fr;
+}
+aside {
+  box-shadow: 4px 0 18px #0018310d;
+  z-index: 2;
+  overflow: hidden;
+}
+.controls {
+  padding: 16px 18px;
+  overflow: auto;
+  max-height: 72%;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 10.5px;
+  color: var(--sub);
+  font-weight: 700;
+}
+.eyebrow span {
+  color: var(--brand);
+  letter-spacing: 0.04em;
+  margin-left: 4px;
+}
+.switch {
+  display: flex;
+  gap: 3px;
+  background: var(--muted);
+  border-radius: 10px;
+  padding: 4px;
+}
+.switch button {
+  color: var(--sub);
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+.switch button:hover {
+  color: var(--brand);
+}
+.switch [aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 1px 4px #0e233823;
+}
+nav [aria-pressed="true"] svg {
+  color: var(--brand);
+}
+.size-switch {
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  padding: 3px;
+}
+.size-switch button {
+  height: 30px;
+}
+.size-switch [aria-pressed="true"],
+.size-switch [aria-pressed="true"]:hover {
+  background: var(--brand);
+  color: var(--brand-text);
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.planner label,
+details label {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.planner :is(input, select),
+details input {
+  margin-top: 4px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 17px;
+  gap: 11px;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  justify-content: space-between;
+}
+.row:hover,
+.endpoint:hover {
+  background: var(--muted);
+}
+.row.chosen {
+  background: var(--soft);
+  box-shadow: inset 3px 0 var(--brand);
+}
+.row small {
+  margin-top: 3px;
+  font-weight: 400;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.code {
+  font:
+    600 16px Consolas,
+    monospace;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.code em {
+  font: 500 11px "Segoe UI";
+  color: var(--sub);
+}
+.atlas {
+  background-color: var(--ocean);
+  font-family: inherit;
+}
+.float {
+  position: absolute;
+  z-index: 1;
+  border-radius: 12px;
+  box-shadow:
+    0 5px 18px #051a311a,
+    0 1px 3px #051a310d;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+}
+.info-card {
+  bottom: 24px;
+  left: 18px;
+  right: 18px;
+  padding: 16px 20px;
+  overflow: auto;
+  max-height: 44%;
+  overflow-wrap: anywhere;
+}
+.endpoint {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.pkg {
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+  font-size: 13px;
+}
+.pkg p {
+  padding: 3px 0;
+}
+.continent,
+.map-code {
+  pointer-events: none;
+  text-align: center;
+  color: var(--fg);
+  text-shadow:
+    0 1px 2px var(--bg),
+    0 0 4px var(--bg);
+}
+.map-code {
+  font:
+    bold 11px Consolas,
+    monospace;
+}
+.continent {
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--sub);
+}
+.atlas .leaflet-control-attribution,
+.atlas .leaflet-tooltip {
+  background: var(--bg);
+  color: var(--sub);
+  border-color: var(--edge);
+}
+@media (max-width: 1140px) {
+  .metric {
+    display: none;
+  }
+  header {
+    gap: 6px;
+  }
+  .picker select {
+    padding-left: 9px;
+  }
+  .picker svg {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  header {
+    height: 58px;
+  }
+  main {
+    height: calc(100dvh - 58px);
+  }
+  .controls {
+    padding: 10px 16px;
+  }
+  .row {
+    padding-block: 10px;
+  }
+}
